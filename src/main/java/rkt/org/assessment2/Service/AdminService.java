@@ -29,19 +29,6 @@ public class AdminService {
         return userRepository.save(user);
     }
 
-    public User createUser(String email,String password) {
-        if (userRepository.existsByEmail(email)) {
-            throw new RuntimeException("email already exists");
-        }
-        User user = new User();
-        user.setEmail(email);
-        user.setPassword(
-                passwordEncoder.encode(password)
-        );
-        user.setRole(Role.ROLE_USER);
-        return userRepository.save(user);
-    }
-
     public UserResponseDto updateUserRole(Long id, Role role) {
         User user = userRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("User not found"));
