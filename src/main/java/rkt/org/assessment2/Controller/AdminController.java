@@ -14,14 +14,7 @@ public class AdminController {
 
     @Autowired
     private AdminService adminService;
-    @PostMapping("/users")
-    public ResponseEntity<?> createUser(
-            @RequestBody CreateAccountDto dto) {
-        User user = adminService.createUser(
-                dto.getEmail(),
-                dto.getPassword());
-        return ResponseEntity.ok("User created successfully");
-    }
+
     @PutMapping("/users/{id}/role")
     public ResponseEntity<?> updateUserRole(
             @PathVariable Long id,
